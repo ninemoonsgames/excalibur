@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Excalibur: Nine Moons</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#231a26"><meta name="robots" content="noindex,nofollow"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nine Moons"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><style>/* GitHub copy: the app handles the notch itself, so no extra page padding (it made the page taller than the screen and let it drift) */:root{padding-top:0!important;padding-bottom:0!important}html,body{overscroll-behavior:none}</style></head><body>
 <title>Excalibur: Nine Moons</title>
 <style>.xfade{position:fixed;inset:0;background:#0f0c0a;opacity:0;transition:opacity .42s ease;z-index:10000;pointer-events:none}.xfade.on{opacity:1}html.fadein body::after{content:'';position:fixed;inset:0;background:#0f0c0a;z-index:10000;pointer-events:none;animation:xfadein .7s ease .3s forwards}@keyframes xfadein{to{opacity:0;visibility:hidden}}</style>
-<script id="fadein">try{if(sessionStorage.getItem('rt_fade')){sessionStorage.removeItem('rt_fade');document.documentElement.classList.add('fadein')}}catch(e){}</script>
+<script id="fadein">try{if(sessionStorage.getItem('rt_fade')){sessionStorage.removeItem('rt_fade');document.documentElement.classList.add('fadein')}if(sessionStorage.getItem('rt_ach'))document.documentElement.classList.add('achboot')}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap">
@@ -1108,7 +1108,7 @@ body:is(.foe-v,.foe-h,.foe-m) .tallypage .ftally{animation:tup .8s .5s ease both
 .ac-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s}.ac-burst.on{opacity:1}
 .ac-burst i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3d6;opacity:0;animation:acfall 3.2s ease-in infinite}
 @keyframes acfall{0%{opacity:0;transform:translateY(-20px)}15%{opacity:1}100%{opacity:0;transform:translateY(460px)}}
-.achpill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));z-index:5;display:flex;align-items:center;gap:6px;font:600 13px var(--body);background:rgba(20,31,58,.85);color:#f3f6fc;border:1px solid rgba(220,230,250,.5);border-radius:999px;padding:5px 12px 5px 6px;min-height:40px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
+.achpill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(12px,env(safe-area-inset-left,0px));right:auto;z-index:5;display:flex;align-items:center;gap:6px;font:600 13px var(--body);background:rgba(20,31,58,.85);color:#f3f6fc;border:1px solid rgba(220,230,250,.5);border-radius:999px;padding:5px 12px 5px 6px;min-height:40px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
 .titlepage.s5:not(.intro) .achpill{opacity:1;pointer-events:auto}
 .achpill svg{width:24px;height:24px}
 @media (prefers-reduced-motion:reduce){.achpage *{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -1374,6 +1374,17 @@ body.foe-h .bal .v{background:url(art/tex-wash.webp?v=372) 0 0/256px repeat,line
   .ac-mo b{font-size:12px}
   .ac-btn{min-height:44px}
 }
+
+/* ===== Build 376: speaker button (title screen), achievements screen restored after the reload ===== */
+.spkbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));z-index:5;width:40px;height:40px;padding:0;border-radius:50%;background:rgba(20,16,26,.55);border:1px solid rgba(240,228,200,.45);color:#f0e4c8;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.6s ease;-webkit-tap-highlight-color:transparent}
+.spkbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spkbtn .bd{fill:currentColor;stroke-width:1.2}
+.spkbtn.off svg{opacity:.6}
+.spkbtn:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
+.titlepage.s3:not(.wait) .spkbtn{opacity:1;pointer-events:auto}
+.achpage.now,.achpage.now .ac-btn,.achpage.now .ac-msgs p,.achpage.now .ac-ttl,.achpage.now .ac-count,.achpage.now .ac-games,.achpage.now .ac-glory,.achpage.now .ac-big,.achpage.now .ac-grid,.achpage.now .ac-gw,.achpage.now .ac-zoom,.achpage.now .ac-paint{animation:none!important;transition:none!important}
+.achpage.now .ac-msgs p{opacity:1}
+html.achboot,html.achboot body,html.achboot #boot{background:#0f1a33!important}
 </style>
 <div class="storypage" id="boot" aria-hidden="true"></div>
 <div class="app">
@@ -1394,7 +1405,7 @@ body.foe-h .bal .v{background:url(art/tex-wash.webp?v=372) 0 0/256px repeat,line
     <button role="tab" id="t-rec" aria-selected="false">Record</button>
   </div>
   <div id="d-log"><ol id="log"></ol></div>
-  <div id="d-rules" hidden data-noloc><p style="margin:0 0 8px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Playtest · build 375</p><ul class="rules">
+  <div id="d-rules" hidden data-noloc><p style="margin:0 0 8px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)">Playtest · build 376</p><ul class="rules">
         <li><b>Win</b> by defeating your rival's hero, either in a raid or at the final battle when the ninth moon is gone (<span data-ch="v">the Battle of the Two Dragons</span><span data-ch="m">the Battle for Albion</span><span data-ch="h">the Midsummer Trial</span>). Heroes have <b>two lives</b>: a first defeat wounds them (−2 for the rest of the game); a second ends the game.</li>
         <li><b>Each turn:</b> recruit once, then take one action: <b>raid</b>, <b>quest</b> or take <b>realm gifts</b>. A relic can be used first, for free. The game lasts <b>9 moons</b>; tap the moon badge to see how many are left.</li>
         <li><b>Recruit</b> by tapping a place on the map: your home, a pact you hold, or the Tavern (mainly drunks worth 1, with a legend worth 5 for each side hidden among them). Your side and neutrals join you. Your rival's people are taken prisoner.</li>
@@ -3138,6 +3149,7 @@ async function raidPrize(attP,defP,defHeroLost,silent){
   const pk=cat==='home'?`${home.id==='camelot'?'camelot':{vortigern:'tower',holly:'holly-court',morgana:'dragon-fortress'}[FOE.key]}-${/falls!$/.test(H)?'falls':'siege'}`
     :cat.startsWith('win:')?GIFTPIC[shById(cat.slice(4)).name]:cat==='chapel'?'map-stolen'
     :cat.startsWith('cap:')?artKey(attP.dungeon.find(x=>x.id===cat.slice(4).split('+')[0])):cat==='pri'?(vipF?ARTN[vipF.name]:'cells-open'):null;
+  if(cat==='home')MUS.sting(/falls!$/.test(H)?'fall':'siege');else if(cat.startsWith('brk:'))MUS.sting('fall');
   render();
   await showModal('',`<div class="rbanner leg"${mine?'':` style="background:${OC()}"`}><i></i>${mine?'A successful raid':`${esc(FOE.name)}'s prize`}<i></i></div><h2 id="mtitle">${esc(H)}</h2><div class="ally"><div class="apic" style="background:linear-gradient(180deg,${mine?'#6a5a3a,#b09a6a':'#2e2238,#5a4a68'})">${pk?artImg(pk,H.replace(/!$/,'')):`<span class="aic">${svg(icP,'rgba(251,245,230,.75)')}</span><span class="atag">Artwork to come · ${esc(H.replace(/!$/,''))}</span>`}</div></div>${St?`<p class="story">${esc(St)}</p>`:''}${Bd.length?`<div class="rband2">${Bd.map(b=>`<span>${b}</span>`).join('')}</div>`:''}`,[{label:'Continue',value:1,primary:true}],null,{raw:true});
 }
@@ -3470,7 +3482,7 @@ function stageForce(p,elig,opts){
         setTimeout(()=>{if(tok)tok.style.opacity=0;const bu=d.querySelector('.fburst');if(bu)bu.classList.add('go');
           const tp=[...d.querySelectorAll('.pin')].find(x=>Math.abs(parseFloat(x.style.left)-to[0])<.6&&Math.abs(parseFloat(x.style.top)-to[1])<.6);if(tp)setTimeout(()=>tp.classList.add('clashed'),320)},1100);
         setTimeout(()=>{st.classList.remove('fast');finish({group,weapon:null})},2150)};
-      if($('#gx'))$('#gx').onclick=()=>{if(/mist/.test(opts.extraBtn)){st.querySelectorAll('.bot button').forEach(b=>b.disabled=true);const m=document.createElement('div');m.className='fmist';const tp=st.querySelector('.pins:not(.out) .pin.ok .shield')||st.querySelector('.mw'),sr=st.getBoundingClientRect(),pr=tp.getBoundingClientRect();m.style.setProperty('--mx',Math.round(pr.left+pr.width/2-sr.left)+'px');m.style.setProperty('--my',Math.round(pr.top+pr.height/2-sr.top)+'px');st.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));setTimeout(()=>m.classList.add('fade'),1150);setTimeout(()=>finish(null),2050)}else finish(null)};
+      if($('#gx'))$('#gx').onclick=()=>{if(/mist/.test(opts.extraBtn)){MUS.sting('mist');st.querySelectorAll('.bot button').forEach(b=>b.disabled=true);const m=document.createElement('div');m.className='fmist';const tp=st.querySelector('.pins:not(.out) .pin.ok .shield')||st.querySelector('.mw'),sr=st.getBoundingClientRect(),pr=tp.getBoundingClientRect();m.style.setProperty('--mx',Math.round(pr.left+pr.width/2-sr.left)+'px');m.style.setProperty('--my',Math.round(pr.top+pr.height/2-sr.top)+'px');st.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));setTimeout(()=>m.classList.add('fade'),1150);setTimeout(()=>finish(null),2050)}else finish(null)};
       if($('#g0'))$('#g0').onclick=()=>finish({group:[],weapon:null});
     };
       // Merlin's tips come before you choose; the card hint pulses once they are done
@@ -3711,7 +3723,7 @@ async function thiefSteal(M,{k,r}){const A=other(M);M.thiefUsed=true;
   if(G.st)G.st.knife=1;
   log(`The Smiling Thief steals ${r.name} from ${A.name}'s camp and vanishes into the night. The relic is lost for good.`,'big');
   if(AUTO)return;render();
-  const rn=r.name.replace(/^The /,'the '),RN=r.name;
+  const rn=r.name.replace(/^The /,'the '),RN=r.name;MUS.sting('trick');
   await showModal('',`<div class="rbanner leg" style="background:linear-gradient(180deg,#5a4a68,#2e2238)"><i></i>The Smiling Thief<i></i></div><h2 id="mtitle">${esc(RN)} is stolen!</h2><div class="ally"><div class="apic" style="background:linear-gradient(180deg,#1e2238,#4a4a6a)">${artImg('thief-steals','The Smiling Thief')}</div></div><div class="thief-lost">${relicPic(r,false,true)}<span><small>Stolen</small>${esc(RN)}</span></div><p class="story">${esc(RN)} is gone. The relic is lost for good.</p><div class="rband2"><span>The Smiling Thief vanishes into the night</span></div>`,[{label:'Continue',value:1,primary:true}],null,{raw:true});
   rep(M,{ic:'gem',face:'smiling-knife',lab:'Stolen',what:`The Smiling Thief steals ${rn} and vanishes`,bad:true})}
 // 373: Tilly Toadstool's curse (Chapter II only). If raiders defeat her while she defends the Holly Court, every fighter left in
@@ -3733,7 +3745,7 @@ function tillyRevert(p){const back=[];
     for(const c of [...q.dungeon,...(q.fallen||[])])if(c.mush2&&htc()>=c.mush2.t)unMush(c)}
   if(back.length){log(`Tilly Toadstool's curse wears off: ${back.join(', ')} ${back.length>1?'turn':'turns'} back.`,'big');rep(p,{ic:'oak',face:'mushroom',lab:'The curse lifts',what:`${back.join(', ')} ${back.length>1?'turn':'turns'} back`})}}
 async function tillyNews(){const T=G.tillyNews;if(!T||G.over)return;G.tillyNews=null;if(AUTO)return;const mine=T.by==='arthur',n=T.n.length;
-  render();
+  render();MUS.sting('trick');
   await showModal('',`<div class="rbanner leg" style="background:linear-gradient(180deg,#5f8a4a,#2f5228)"><i></i>Tilly Toadstool's curse<i></i></div><h2 id="mtitle">Tilly's last trick</h2><div class="ally"><div class="apic" style="background:linear-gradient(180deg,#3a5228,#8aa86a)">${artImg('tilly-curse',"Tilly Toadstool's curse")}</div></div><p class="story">As Tilly Toadstool falls, she plays one last trick: ${mine?'your':`${esc(P(T.by).name)}'s`} ${n>1?'fighters become mushrooms':'fighter becomes a mushroom'}, worth 1 for a moon.</p><div class="rband2"><span>It wears off after ${mine?'your':`${esc(P(T.by).name)}'s`} next turn. Tilly is gone for good.</span></div>`,[{label:'Continue',value:1,primary:true}],null,{raw:true})}
 async function ravenSpell(M,t){const A=other(M),wb=ravenWitch(M);if(!wb||!t)return;M.ravenUsed=true;
   if(!AUTO)await flushReport(M,'spell');
@@ -3741,7 +3753,7 @@ async function ravenSpell(M,t){const A=other(M),wb=ravenWitch(M);if(!wb||!t)retu
   t.was=t.name;t.name='Pig';t.text=`Once ${t.was}. Oink.`;t.value=1;t.pig=true;t.kind='basic';delete t.band;delete t.members;delete t.spr;t.militia=false;t.raidOnly=false;t.prize=false;t.berserk=false;t.mock=false;t.song=false;t.fresh=false;flash(t.id);
   M.chars.splice(M.chars.indexOf(wb),1);M.blessing=(M.blessing||0)+1;if(G.st)G.st.raven=1;
   log(`The Raven Witch creeps into ${A.name}'s camp and casts her spell: ${was} ${nm?'become':'becomes'} a pig. Then she vanishes in a storm of ravens, but her curse lingers: +1 to ${M.name} at the ${FOE.final}.`,'big');
-  if(AUTO)return;render();
+  if(AUTO)return;render();MUS.sting('trick');
   await showModal('',`<div class="rbanner leg" style="background:linear-gradient(180deg,#7a5a98,#4a2e68)"><i></i>The Raven Witch's spell<i></i></div><h2 id="mtitle">${esc(was)} ${nm?'are pigs':'is a pig'}!</h2><div class="ally"><div class="apic" style="background:linear-gradient(180deg,#3a2258,#8a6aa8)">${artImg('raven-spell',"The Raven Witch's spell")}</div></div><p class="story">${esc(was)} ${nm?'become one pig':'becomes a pig'}, worth 1 for the rest of the game.</p><div class="rband2"><span>The Raven Witch vanishes in a storm of ravens, but her curse lingers: <b>+1</b> to ${esc(M.name)} at the ${esc(FOE.final)}</span></div>`,[{label:'Continue',value:1,primary:true}],null,{raw:true})}
 function aiChooseActionSmart(p){
   const opp=other(p);p.__plan=null;
@@ -3877,12 +3889,12 @@ async function camlann(p,ccard){
     <div class="tcol bon" id="c${id}b"><div class="tch">Blessings &amp; bonuses<em id="s${id}b">0</em></div>${g.bon.length?g.bon.map(ln).join(''):'<div class="tnone">None</div>'}</div></div></div>`;
   const tally=`<div class="ftally">${box(M,GM,'m')}<div class="tvs">v</div>${box(A,GA,'a')}</div>`;
   const playTally=el=>{
-    const btn=el.querySelector('.btn.primary');btn.classList.add('held');
+    const btn=el.querySelector('.btn.primary');btn.classList.add('held');const lab=btn.textContent;btn.textContent='Counting the armies…';
     const seq=[];for(const [g,id] of [[GM,'m'],[GA,'a']]){[...g.army,...g.raid].forEach((r,i)=>seq.push([id,'a',i,r[1]]));g.bon.forEach((r,i)=>seq.push([id,'b',i,r[1]]))}
     const tot={};const T=[];
     const show=([id,c,i,v])=>{const row=el.querySelectorAll(`#c${id}${c} .tln`)[i];if(!row||row.classList.contains('on'))return;row.classList.add('on');
       tot[id]=(tot[id]||0)+v;tot[id+c]=(tot[id+c]||0)+v;el.querySelector(`#s${id}${c}`).textContent=tot[id+c];const t=el.querySelector(`#t${id}`);t.textContent=tot[id];t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump')};
-    const done=()=>{if(el.dataset.done)return;el.dataset.done=1;btn.classList.remove('held');
+    const done=()=>{if(el.dataset.done)return;el.dataset.done=1;btn.textContent=lab;btn.classList.remove('held');
       // Whoever is ahead: their box glows and their total pulses; the numbers do the talking
       const d=v0-w0;if(d)el.querySelector(`#t${d>0?'a':'m'}`).closest('.tbox').classList.add('lead')};
     const finish=()=>{T.forEach(clearTimeout);seq.forEach(show);done();el.removeEventListener('click',skip,true)};
@@ -4060,6 +4072,7 @@ async function useRelicInner(p,r,targets){
   render();
   story='';if(r.power==='grail')band=`<span><b>${targets.length>1?'Two fallen fighters return':'A fallen fighter returns'}</b></span>`;
   const html=`<div class="rbanner leg ${yours?'metal m-'+(RTIER[r.name]||'silver'):''}"${yours?'':` style="background:${foeCol}"`}><i></i>${yours?'Relic used':'Relic used against you'}<i></i></div><h2 id="mtitle">${esc(head)}</h2><div class="ally">${relicPic(r,false,false,true)}</div>${story?`<p class="story">${esc(story)}</p>`:''}${band?`<div class="rband2">${band}</div>`:''}${lost?`<div class="rloss">${lost}</div>`:''}`;
+  MUS.sting('relicused');
   await showModal('',html,[{label:'Continue',value:1,primary:true}],null,{raw:true});
   if(r.power==='bag'&&!G.over&&hasPrize(p,o))await raidPrize(p,o,false);
   if(r.power==='grail')await enforceLimit(p);
@@ -4363,8 +4376,11 @@ let titleSeen=false;try{titleSeen=sessionStorage.getItem('rt_skipintro')==='1';s
 const MUS=(()=>{
   // len: exact loop lengths (AAC adds padding); g: gains matched to about the same loudness (Chapter II is quieter)
   const CUE={title:{f:'mus-title',g:.74,once:true},vortigern:{f:'mus-loop-vortigern',len:109.091,g:1.07,v:2},holly:{f:'mus-loop-holly',len:109.091,g:1.42},
-    morgana:{f:'mus-loop-morgana',len:109.091,g:.93,v:2},final:{f:'mus-loop-final',len:40,g:.78},enemy:{f:'mus-loop-enemy',len:20,g:1.15},victory:{f:'mus-victory',g:.8,once:true},defeat:{f:'mus-defeat',g:.44,once:true},raidlost:{f:'mus-raid-lost',g:.82,once:true,v:2},raidwon:{f:'mus-raid-won',g:.6,once:true},relicfound:{f:'sfx-relic-found',g:.7,once:true,fx:true},merlin:{f:'mus-merlin',len:21.818,g:1.16,v:3}};
-  const AV_MUS=375;let ctx=null,unlocked=false,want=null,cur=null;const waits=[];const raw={},buf={},pos={},busy={};
+    morgana:{f:'mus-loop-morgana',len:109.091,g:.93,v:2},final:{f:'mus-loop-final',len:40,g:.78},enemy:{f:'mus-loop-enemy',len:20,g:1.15},victory:{f:'mus-victory',g:.8,once:true},defeat:{f:'mus-defeat',g:.44,once:true},raidlost:{f:'mus-raid-lost',g:.82,once:true,v:2},raidwon:{f:'mus-raid-won',g:.6,once:true},relicfound:{f:'sfx-relic-found',g:.35,once:true,fx:true},
+    // 376: Johnny's effects, batch 1 (levels baked into the files); dip: how far the music dips under them
+    relicused:{f:'sfx-relic-used',g:1,once:true,fx:true},siege:{f:'sfx-siege',g:1,once:true,fx:true,dip:.7},fall:{f:'sfx-fall',g:1,once:true,fx:true,dip:.7},
+    mist:{f:'sfx-mist',g:1,once:true,fx:true,v:2},trick:{f:'sfx-trick',g:1,once:true,fx:true},moonlit:{f:'sfx-moon-lit',g:1,once:true,fx:true},moonsall:{f:'sfx-moons-all',g:1,once:true,fx:true},merlin:{f:'mus-merlin',len:21.818,g:1.16,v:3}};
+  const AV_MUS=375;let ctx=null,unlocked=false,want=null,cur=null,stEnd=0;const waits=[];const raw={},buf={},pos={},busy={};
   let on=true,fxon=true;try{on=localStorage.getItem('ex9-music')!=='0';fxon=localStorage.getItem('ex9-sfx')!=='0'}catch(e){}
   try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
   const fetchCue=k=>{const c=CUE[k];if(!c||raw[k]||busy[k]||AUTO||!(c.fx?fxon:on))return;busy[k]=1;
@@ -4403,12 +4419,13 @@ const MUS=(()=>{
     get:fetchCue,wanted:()=>want,
     // 17 Dec: a short one-off cue over the music (raid results); the music dips under it, then comes back
     sting(k){const c=CUE[k];if(AUTO||!ctx||!unlocked||!(c.fx?fxon:on)||document.hidden)return;if(!buf[k]){fetchCue(k);decode(k);return}
-      const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf[k];g.gain.value=c.g;src.connect(g).connect(ctx.destination);src.start();
-      const x=cur;if(x&&c.fx){fade(x.g,CUE[x.k].g*.35,.3);setTimeout(()=>{if(cur===x)fade(x.g,CUE[x.k].g,1.5)},Math.max(0,buf[k].duration-1.5)*1000)}   // effects: the music only dips
+      const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=buf[k];g.gain.value=c.g;src.connect(g).connect(ctx.destination);src.start();stEnd=Math.max(stEnd,ctx.currentTime+buf[k].duration);
+      const x=cur;if(x&&c.fx){fade(x.g,CUE[x.k].g*(c.dip||.35),.3);setTimeout(()=>{if(cur===x)fade(x.g,CUE[x.k].g,1.5)},Math.max(0,buf[k].duration-1.5)*1000)}   // effects: the music only dips
       else if(x){fade(x.g,0,.3);setTimeout(()=>{if(cur===x)fade(x.g,CUE[x.k].g,2.5)},(buf[k].duration+2)*1000)}   // 17 Dec: silence under the sting, then 2 s of quiet before the music fades back
       src.onended=()=>g.disconnect()},
     when(k,ms){return new Promise(r=>{if(AUTO||!on)return r(false);if(cur&&cur.k===k)return r(true);let done=false;
       const w=x=>{if(done)return;if(x===k){done=true;r(true)}else waits.push(w)};waits.push(w);setTimeout(()=>{if(!done){done=true;r(false)}},ms)})},_st:()=>({want,cur:cur&&cur.k,unlocked,state:ctx&&ctx.state,bufs:Object.keys(buf),t:cur&&ctx?+((cur.off+ctx.currentTime-cur.t0)%cur.len).toFixed(2):null,gain:cur?+cur.g.gain.value.toFixed(2):null}),
+    quietIn:()=>ctx?Math.max(0,(stEnd-ctx.currentTime)*1000):0,
     on:()=>on,fxOn:()=>fxon,setFx(v){fxon=!!v;try{localStorage.setItem('ex9-sfx',fxon?'1':'0')}catch(e){}},
     set(v){on=!!v;try{localStorage.setItem('ex9-music',on?'1':'0')}catch(e){}if(!ctx)return;if(on)play();else stop(.6)}
   };
@@ -4459,10 +4476,12 @@ const ACH_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden=
  <clipPath id="ac-bigclip"><circle cx="50" cy="50" r="40"/></clipPath></defs></svg>`;
 const ACH_NUM=['','one','two','three','four','five','six','seven','eight','nine'];
 // fresh: moons newly lit this game (after a game). Without it: opened from the title screen to look and tap.
-function achScreen({fresh,won}={}){
+// 376 now: the same after-game screen in its finished state (no animation, no chimes), on the page reloaded behind it
+function achScreen({fresh,won,now}={}){
   return new Promise(res=>{
     const S=achState(),browse=!fresh,lit=new Set(browse?S.lit:S.lit.filter(i=>!fresh.includes(i))),all9=S.lit.length>=9;
-    const el=document.createElement('div');el.className='storypage achpage';el.dataset.noloc='1';
+    if(!browse&&!now){MUS.get('moonlit');MUS.get('moonsall')}
+    const el=document.createElement('div');el.className='storypage achpage'+(now?' now':'');el.dataset.noloc='1';
     el.innerHTML=`${ACH_DEFS}<div class="ac-sky"></div><div class="ac-zoom"><img class="ac-paint" src="art/camelot-moonlight.webp?v=${AV(`camelot-moonlight`)}" alt=""></div>
       <div class="ac-glory"><img class="ac-paint" src="art/camelot-celebrates.webp?v=${AV(`camelot-celebrates`)}" alt=""></div><div class="ac-burst">${Array.from({length:22},(_,k)=>`<i style="left:${(k*37)%100}%;top:${(k*13)%30}%;animation-delay:${(k%7)*.45}s"></i>`).join('')}</div><div class="ac-shade"></div>
       <div class="ac-in"><div class="ac-kick">Achievements this session</div><h2 class="ac-ttl">&nbsp;</h2>
@@ -4488,9 +4507,15 @@ function achScreen({fresh,won}={}){
     const pick=i=>{grid.querySelectorAll('.ac-mo').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));const t=atier(i);
       how.innerHTML=`<div class="lab" style="color:${ACOL[t]}">${cap(t)} moon · ${lit.has(i)?'lit this session':'not yet lit'}</div><p><b>${esc(ACH[i][0])}.</b> ${esc(ACH[i][1])}</p>`};
     // 371: after a game, once the new moons have shown, tapping a moon explains it (as from the title screen)
-    const done=()=>{over=true;T.forEach(clearTimeout);T=[];btn.classList.add('show');
+    // 376: once the moons have lit (with their chimes), the page reloads quietly behind this screen, so the player's tap on its
+    // button is the new page's first tap and the next screen's music can play. A tap before the reload takes the old way.
+    let rl=null;const home=all9&&!!fresh&&fresh.length>0;
+    const behind=()=>{if(rl||browse||now||AUTO)return;rl=setTimeout(()=>{if(btn.disabled)return;
+      try{sessionStorage.setItem('rt_ach',JSON.stringify({fresh,won}));sessionStorage.setItem('rt_skipintro','1')}catch(e){return}
+      if(home)location.hash='';location.reload()},Math.max(500,MUS.quietIn()+200))};
+    const done=()=>{over=true;T.forEach(clearTimeout);T=[];btn.classList.add('show');behind();
       if(!browse&&grid.style.opacity!=='0')grid.onclick=e=>{const b=e.target.closest('.ac-mo');if(!b)return;e.stopPropagation();const m=q('.ac-msgs');if(m)m.hidden=true;how.hidden=false;pick(+b.dataset.i)}};
-    btn.onclick=e=>{e.stopPropagation();if(!over&&!browse)return;res(all9&&!browse&&fresh.length>0);if(browse)leavePage(el);else btn.disabled=true}; // 367: after a game it stays until restart's fade covers it
+    btn.onclick=e=>{e.stopPropagation();if(!over&&!browse)return;clearTimeout(rl);res(home);if(browse||now)leavePage(el);else btn.disabled=true}; // 367: after a game it stays until restart's fade covers it
     if(browse){
       draw();ttl.textContent=all9?'All nine moons are lit!':`${S.lit.length} of 9 moons lit`;
       grid.onclick=e=>{const b=e.target.closest('.ac-mo');if(b)pick(+b.dataset.i)};
@@ -4501,10 +4526,15 @@ function achScreen({fresh,won}={}){
     const msgs=q('.ac-msgs'),cnt=q('.ac-count'),many=fresh.length>=3,gap=many?2200:3800;
     draw();cnt.textContent=`${lit.size} of 9 moons lit`;
     // 371: shown after every game; with no new moon, a short line instead
+    if(now&&fresh.length){fresh.forEach(i=>lit.add(i));
+      if(all9){draw();big.firstElementChild.classList.add('flare');gloryNow();q('.ac-zoom').style.visibility='hidden';done();return}
+      draw();cnt.textContent=`${lit.size} of 9 moons lit`;
+      ttl.innerHTML=fresh.length>1?`You’ve lit ${ACH_NUM[fresh.length]} moons`:`You’ve lit a <span class="metal">${atier(fresh[0])}</span> moon`;
+      msgs.innerHTML=many?`<p class="list">${fresh.map(i=>esc(ACH[i][0])).join(' · ')}</p>`:fresh.map(i=>`<p><i>${esc(ACH[i][0])}:</i> ${esc(ACH[i][2])}</p>`).join('');done();return}
     if(!fresh.length){ttl.textContent='No new moons this game';msgs.innerHTML=`<p>${won?'No new moons this time, but the day is yours.':'Keep trying.'}</p>`;
       if(all9){q('.ac-zoom').style.visibility='hidden';gloryNow();btn.textContent='Continue'}
       done();return}
-    fresh.forEach((i,k)=>T.push(setTimeout(()=>{lit.add(i);draw(i);ttl.innerHTML=`You’ve lit a <span class="metal">${atier(i)}</span> moon`;fade(ttl);
+    fresh.forEach((i,k)=>T.push(setTimeout(()=>{lit.add(i);draw(i);if(!all9||k<fresh.length-1)MUS.sting('moonlit');ttl.innerHTML=`You’ve lit a <span class="metal">${atier(i)}</span> moon`;fade(ttl);
       cnt.textContent=`${lit.size} of 9 moons lit`;const line=`<p><i>${esc(ACH[i][0])}:</i> ${esc(ACH[i][2])}</p>`;if(many)msgs.innerHTML=line;else msgs.insertAdjacentHTML('beforeend',line)},500+k*gap)));
     const end=500+(fresh.length-1)*gap;
     const summary=()=>{if(fresh.length>1){ttl.textContent=`You’ve lit ${ACH_NUM[fresh.length]} moons`;fade(ttl)}if(many)msgs.innerHTML=`<p class="list">${fresh.map(i=>esc(ACH[i][0])).join(' · ')}</p>`};
@@ -4520,7 +4550,7 @@ function achScreen({fresh,won}={}){
       grid.querySelectorAll('.ac-mo b').forEach(b=>b.style.opacity=0);
       grid.querySelectorAll('.ac-mo svg').forEach((sv,i)=>{const r=sv.getBoundingClientRect();if(sv.animate)sv.animate([{transform:'none',opacity:1},{transform:`translate(${cx-(r.left+r.width/2)}px,${cy-(r.top+r.height/2)}px) scale(1.4)`,opacity:.9}],{duration:1300,delay:i*60,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'})});
       cnt.style.opacity=0;msgs.style.opacity=0},t0));
-    T.push(setTimeout(()=>{grid.style.opacity=0;big.style.opacity=1;big.firstElementChild.classList.add('flare');if(big.animate)big.animate([{transform:'scale(.6)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:1200,easing:'ease-out'});
+    T.push(setTimeout(()=>{grid.style.opacity=0;big.style.opacity=1;big.firstElementChild.classList.add('flare');MUS.sting('moonsall');if(big.animate)big.animate([{transform:'scale(.6)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:1200,easing:'ease-out'});
       gw.style.height='170px';cnt.hidden=true;msgs.hidden=true},t0+1600));
     T.push(setTimeout(()=>{q('.ac-glory').classList.add('on');q('.ac-burst').classList.add('on');ink(ttl,'All nine moons are lit!')},t0+2600));
     T.push(setTimeout(()=>{const sb=q('.ac-sub');sb.hidden=false;ink(sb,sb.textContent)},t0+4200));
@@ -4548,9 +4578,13 @@ async function chooseFoe(){
       <div class="tp-open" aria-hidden="${intro?'false':'true'}"><span>In a land called Albion,</span><span>before the birth of England…</span></div>
       <div class="tp-title"><h1>Excalibur</h1><div class="tp-sub" aria-label="Nine Moons">${[...'Nine Moons'].map(ch=>ch===' '?'<b class="sp"> </b>':`<b>${ch}</b>`).join('')}</div></div><div class="tp-jewel" aria-hidden="true"><i class="g"></i><i class="c"></i><svg viewBox="-50 -50 100 100"><path d="M0-46C3-8 8-3 46 0 8 3 3 8 0 46-3 8-8 3-46 0-8-3-3-8 0-46z"/></svg></div>
       <div class="tp-panel"><h2 class="sp-t">Choose your challenge</h2><div class="foepick">${opt('vortigern','Vortigern','I','The Usurper','#8c4428','vortigern')}${opt('holly','The Holly King','II','The Test of Worth','#3f6b45','holly-king')}${opt('morgana','Morgana','III','The Fall of Camelot','#5a3a78','morgana')}</div><p class="tp-run">Beat all three chapters in order to become the Once and Future King.</p></div>
-      ${intro?'<div class="tp-begin">Tap to begin</div><div class="tp-skip">Tap to skip</div>':''}${achState().lit.length?`<button class="achpill" aria-label="Achievements this session">${achPill()}</button>`:''}`;
+      ${intro?'<div class="tp-begin">Tap to begin</div><div class="tp-skip">Tap to skip</div>':''}<button class="spkbtn" role="switch"></button>${achState().lit.length?`<button class="achpill" aria-label="Achievements this session">${achPill()}</button>`:''}`;
     mountPage(el);
     {const pj=()=>tpPlaceJewel(el),im=el.querySelector('.tp-sky img');if(im.complete)requestAnimationFrame(pj);else im.addEventListener('load',pj);addEventListener('resize',pj)}
+    // 376: one tap mutes or unmutes music and effects together (the drawer keeps separate switches)
+    {const sp=el.querySelector('.spkbtn'),show=()=>{const v=MUS.on()||MUS.fxOn();sp.classList.toggle('off',!v);sp.setAttribute('aria-checked',String(v));sp.setAttribute('aria-label',v?'Sound on':'Sound off');
+       sp.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bd" d="M3.5 9.5h4l5-4v13l-5-4h-4z"/>${v?'<path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`};
+     show();sp.onclick=e=>{e.stopPropagation();const v=!(MUS.on()||MUS.fxOn());MUS.set(v);MUS.setFx(v);show()}}
     {const ap=el.querySelector('.achpill');if(ap)ap.onclick=async e=>{e.stopPropagation();if(el.classList.contains('intro'))return;await achScreen();ap.innerHTML=achPill()}}
     // Merlin's tutorial: on for a first game, and can be switched on again (which starts the tips afresh)
     // It sits inside the Vortigern choice, the chapter it teaches
@@ -4578,7 +4612,7 @@ async function openingStory(){
     await storyPage({art:'holly',pic:'story-h-enemy',title:'Your enemy: the Holly King',btn:"Hear Merlin's counsel",paras:[
       "Arthur, King Uther grows old and your time is near. The May Queen rides into Camelot with the Holly King's challenge: best him, and prove you are worthy to rule."]});
     MUS.want('merlin');await storyPage({art:'merlin',pic:'story-h-counsel',title:"Merlin's counsel",btn:'Fight the Holly King',mid:true,paras:[
-      '\u201cThe Holly King has taken your brother Kay. His forest never runs out of fighters, and his court has tricks of its own. Free Kay, then face him at <b>the Midsummer Trial</b>.\u201d'],
+      '\u201cThe Holly King has taken your brother Kay. His forest never runs out of fighters, and his court has tricks of its own. Free Kay. <b>When nine moons have passed</b>, face him at <b>the Midsummer Trial</b>.\u201d'],
       coda:'Prove your worth to unite the land.'});
     return}
   if(FOE.key==='vortigern'){
@@ -4586,20 +4620,23 @@ async function openingStory(){
     await storyPage({art:'vortigern',pic:'story-v-enemy',title:'Your enemy: Vortigern',btn:"Hear Merlin's counsel",paras:[
       'Young Arthur, the usurper Vortigern has seized your father and his crown. But you hold his Saxon queen, Rowena.']});
     MUS.want('merlin');await storyPage({art:'merlin',pic:'story-v-counsel',title:"Merlin's counsel",btn:'Fight Vortigern',mid:true,paras:[
-      '\u201cFree King Uther, and he will name you heir. Then face Vortigern at the <b>Battle of the Two Dragons</b>.\u201d'],
+      '\u201cFree King Uther, and he will name you heir. <b>When nine moons have passed</b>, face Vortigern at the <b>Battle of the Two Dragons</b>.\u201d'],
       coda:'Prove your claim to the crown.'});
     return}
   const k='Albion, in the days before England',t='Your enemy: Morgana';
   await storyPage({art:'morgana',pic:'story-m-enemy',title:t,btn:"Hear Merlin's warning",paras:[
     'King Uther is dead, and you are crowned King of Albion. But in the frozen north, the sorceress Morgana gathers her dark army to seize your crown.']});
   MUS.want('merlin');await storyPage({art:'merlin',pic:'story-m-counsel',title:"Merlin's warning",btn:'Fight Morgana',mid:true,paras:[
-    '\u201cMorgana has borne your son, Mordred, and her magic hurries his growth. At the <b>Battle for Albion</b>, he will lead her army against you, and her servants have dark tricks of their own. And know this, Arthur: my magic is fading. This is my last battle at your side.\u201d'],
+    '\u201cMorgana has borne your son, Mordred, and her magic hurries his growth. <b>In nine moons</b>, he will lead her army against you at the <b>Battle for Albion</b>, and her servants have dark tricks of their own. And know this, Arthur: my magic is fading. This is my last battle at your side.\u201d'],
     coda:'This will be your greatest challenge yet.'});
 }
 async function play(){
+  // 376: a page reloaded behind the after-game achievements screen shows it again, finished; its button's tap unlocks the sound
+  if(!AUTO){let ra=null;try{ra=JSON.parse(sessionStorage.getItem('rt_ach')||'null');sessionStorage.removeItem('rt_ach')}catch(e){}
+    if(ra){await achScreen({fresh:ra.fresh||[],won:ra.won,now:true});document.documentElement.classList.remove('achboot')}}
   const pre=(location.hash.match(/^#play-(morgana|vortigern|holly)$/)||[])[1];if(pre)location.hash='';
   FOE=FOES[AUTO?(window.__FOE||'morgana'):pre||await chooseFoe()]||FOES.morgana;startLoc();
-  if(!AUTO){MUS.get(FOE.key);MUS.get('merlin');MUS.get('raidlost');MUS.get('raidwon');MUS.get('relicfound');MUS.want('enemy')}
+  if(!AUTO){MUS.get(FOE.key);MUS.get('merlin');MUS.get('raidlost');MUS.get('raidwon');MUS.get('relicfound');['relicused','siege','fall','mist'].forEach(MUS.get);if(FOE.key!=='vortigern')MUS.get('trick');MUS.want('enemy')}
   newGame();render();
   // Balance tests only: hand one relic to one side at the start
   if(AUTO&&window.__GIVE){const g=window.__GIVE,d=G.decks.dungeon;let i=d.findIndex(c=>c.power===g.power);const r=i>=0?d.splice(i,1)[0]:{...RELICS().find(x=>x.power===g.power),uid:UID++};if(g.who)P(g.who).hidden.push(r)}
@@ -4613,7 +4650,7 @@ async function play(){
   log(FOE.key==='holly'?'Midsummer is near. Arthur holds Camelot; the Holly King holds his court, with Tilly Toadstool at his side, and his forest sends endless sprites to fight for him. Nobody has a questing map yet: a Cartographer from the Realm can draw one.':FOE.key==='vortigern'?'The realm is divided. Arthur holds Camelot; Vortigern holds his tower, with Hengist and Horsa at his side. Nobody has a questing map yet: a Cartographer from the Realm can draw one.':'The realm is divided. Arthur holds Camelot; Morgana holds Dragon Fortress. Nobody has a questing map yet: a Cartographer from the Realm can draw one.','turn');
   while(!G.over){
     for(const p of G.players){if(G.over)break;await takeTurn(p)}
-    if(!G.over){if(G.round>=LAST_MONTH){G.round=LAST_MONTH+1;render();await camlann(G.players[G.players.length-1],ALBION_CARD)}else{G.round++;if(G.round===LAST_MONTH-2&&!AUTO){MUS.get('final');MUS.get('victory');MUS.get('defeat')}if(G.round===LAST_MONTH-2&&!AUTO)preArt([...ENDART[FOE.key],'camelot-moonlight','camelot-celebrates'],300);if(FOE.key==='holly'){hollyHeal();await healNews()}const ah=hero(P('arthur'));if(ah&&ah.wsUntil&&G.round===ah.wsUntil+1){ah.wsUntil=0;log(`The Wellspring's strength fades: ${ah.name} is worth ${val(ah,P('arthur'))} again.`,'big')}}}
+    if(!G.over){if(G.round>=LAST_MONTH){G.round=LAST_MONTH+1;render();await camlann(G.players[G.players.length-1],ALBION_CARD)}else{G.round++;if(G.round===LAST_MONTH-2&&!AUTO){MUS.get('final');MUS.get('victory');MUS.get('defeat');MUS.get('moonlit');MUS.get('moonsall')}if(G.round===LAST_MONTH-2&&!AUTO)preArt([...ENDART[FOE.key],'camelot-moonlight','camelot-celebrates'],300);if(FOE.key==='holly'){hollyHeal();await healNews()}const ah=hero(P('arthur'));if(ah&&ah.wsUntil&&G.round===ah.wsUntil+1){ah.wsUntil=0;log(`The Wellspring's strength fades: ${ah.name} is worth ${val(ah,P('arthur'))} again.`,'big')}}}
   }
   saveRecord({winner:G.winner,route:G.route,rounds:G.round,build:65});
   if(AUTO)return {winner:G.winner,route:G.route,rounds:G.round,found:G.found||[],ach:achMet(),st:G.st,raven:!!(G.st&&G.st.raven)};
