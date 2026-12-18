@@ -4378,7 +4378,7 @@ const MUS=(()=>{
   const CUE={title:{f:'mus-title',g:.74,once:true},vortigern:{f:'mus-loop-vortigern',len:109.091,g:1.07,v:2},holly:{f:'mus-loop-holly',len:109.091,g:1.42},
     morgana:{f:'mus-loop-morgana',len:109.091,g:.93,v:2},final:{f:'mus-loop-final',len:40,g:.78},enemy:{f:'mus-loop-enemy',len:20,g:1.15},victory:{f:'mus-victory',g:.8,once:true},defeat:{f:'mus-defeat',g:.44,once:true},raidlost:{f:'mus-raid-lost',g:.82,once:true,v:2},raidwon:{f:'mus-raid-won',g:.6,once:true},relicfound:{f:'sfx-relic-found',g:.35,once:true,fx:true},
     // 376: Johnny's effects, batch 1 (levels baked into the files); dip: how far the music dips under them
-    relicused:{f:'sfx-relic-used',g:1,once:true,fx:true},siege:{f:'sfx-siege',g:1,once:true,fx:true,dip:.7},fall:{f:'sfx-fall',g:1,once:true,fx:true,dip:.7},
+    relicused:{f:'sfx-relic-used',g:1,once:true,fx:true,v:2},siege:{f:'sfx-siege',g:1,once:true,fx:true,dip:.7},fall:{f:'sfx-fall',g:1,once:true,fx:true,dip:.7},
     mist:{f:'sfx-mist',g:1,once:true,fx:true,v:2},trick:{f:'sfx-trick',g:1,once:true,fx:true},moonlit:{f:'sfx-moon-lit',g:1,once:true,fx:true},moonsall:{f:'sfx-moons-all',g:1,once:true,fx:true},merlin:{f:'mus-merlin',len:21.818,g:1.16,v:3}};
   const AV_MUS=375;let ctx=null,unlocked=false,want=null,cur=null,stEnd=0;const waits=[];const raw={},buf={},pos={},busy={};
   let on=true,fxon=true;try{on=localStorage.getItem('ex9-music')!=='0';fxon=localStorage.getItem('ex9-sfx')!=='0'}catch(e){}
